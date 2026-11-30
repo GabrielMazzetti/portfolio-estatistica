@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=IBM+Plex+Mono:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=6" />
+    <link rel="stylesheet" href="style.css?v=7" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 
@@ -20,7 +20,7 @@
 
 <header class="topbar">
     <div class="topbar-inner">
-        <a href="index.html?v=6" class="brand">Gabriel Mazzetti</a>
+        <a href="index.html?v=7" class="brand">Gabriel Mazzetti</a>
 
         <div class="nav-right">
             <nav aria-label="Navegação principal">
@@ -85,7 +85,7 @@
 
             <div class="portrait-stage">
                 <div class="portrait-card">
-                    <img src="assets/foto_semic.jpg" alt="Gabriel Mazzetti apresentando pôster de pesquisa no SEMIC da UFJF" width="768" height="1024" />
+                    <img src="assets/foto_semic.jpg?v=7" alt="Gabriel Mazzetti apresentando pôster de pesquisa no SEMIC da UFJF" width="768" height="1024" />
                 </div>
                 <div class="floating-focus">
                     <small data-i18n="hero.focus_label">Foco de Atuação</small>
@@ -103,22 +103,33 @@
             </div>
 
             <article class="flagship">
-                <a class="flag-stage" href="projetos/computacional/sumarios_embrapa.html?v=6" aria-label="Abrir estudo de caso das aplicações da Embrapa">
-                    <div class="win-frame flag-win-front">
+                <div class="flag-stage">
+                    <div class="stage-tabs" role="tablist" aria-label="Telas das aplicações da Embrapa">
+                        <button type="button" class="stage-tab ativo" role="tab" aria-selected="true"
+                            data-src="assets/projetos/embrapa_gir_ranking.png"
+                            data-url="shinyapps.io / right-sire-gir-2026"
+                            data-alt="Interface do aplicativo Right Sire Gir Leiteiro exibindo filtros genéticos, ranking dinâmico e carrinho de seleção"
+                            data-i18n="p1.tab_gir_rank">Gir · Ranking (679)</button>
+                        <button type="button" class="stage-tab" role="tab" aria-selected="false"
+                            data-src="assets/projetos/embrapa_girolando_adaptacao.png"
+                            data-url="shinyapps.io / right-sire-girolando · IETG"
+                            data-alt="Matriz de Adaptação Tropical do aplicativo Right Sire Girolando cruzando PTA Leite e índice IETG"
+                            data-i18n="p1.tab_giro_ietg">Girolando · Adaptação IETG</button>
+                        <button type="button" class="stage-tab" role="tab" aria-selected="false"
+                            data-src="assets/projetos/embrapa_gir_sustentabilidade.png"
+                            data-url="shinyapps.io / right-sire-gir · consanguinidade"
+                            data-alt="Matriz de Sustentabilidade Genética do aplicativo Gir Leiteiro relacionando potencial produtivo e parentesco"
+                            data-i18n="p1.tab_gir_sust">Gir · Sustentabilidade</button>
+                    </div>
+
+                    <a class="win-frame flag-win-single" href="projetos/computacional/sumarios_embrapa.html?v=7" aria-label="Abrir estudo de caso das aplicações da Embrapa">
                         <div class="win-bar">
                             <div class="wdots"><span></span><span></span><span></span></div>
-                            <span class="wurl">shinyapps.io / right-sire-gir-2026</span>
+                            <span class="wurl" id="flag-wurl">shinyapps.io / right-sire-gir-2026</span>
                         </div>
-                        <img src="assets/projetos/embrapa_gir_ranking.png" alt="Interface do aplicativo Right Sire Gir Leiteiro exibindo filtros genéticos, ranking dinâmico e carrinho de seleção" width="1400" height="755" />
-                    </div>
-                    <div class="win-frame flag-win-back">
-                        <div class="win-bar">
-                            <div class="wdots"><span></span><span></span><span></span></div>
-                            <span class="wurl">right-sire-girolando · IETG</span>
-                        </div>
-                        <img src="assets/projetos/embrapa_girolando_adaptacao.png" alt="Matriz de Adaptação Tropical do aplicativo Right Sire Girolando cruzando PTA Leite e índice IETG" width="1400" height="755" loading="lazy" />
-                    </div>
-                </a>
+                        <img id="flag-img" src="assets/projetos/embrapa_gir_ranking.png" alt="Interface do aplicativo Right Sire Gir Leiteiro exibindo filtros genéticos, ranking dinâmico e carrinho de seleção" width="1400" height="755" />
+                    </a>
+                </div>
 
                 <div class="flag-info">
                     <div>
@@ -153,7 +164,7 @@
                         </div>
                     </div>
                     <div class="btns">
-                        <a href="projetos/computacional/sumarios_embrapa.html?v=6" class="btn-projeto" data-i18n="p1.btn_case">Ler Estudo de Caso</a>
+                        <a href="projetos/computacional/sumarios_embrapa.html?v=7" class="btn-projeto" data-i18n="p1.btn_case">Ler Estudo de Caso</a>
                         <a href="https://auax2h-gabriel-affonso.shinyapps.io/app_rigth_sire_b5/" target="_blank" rel="noopener" class="link-github" data-i18n="p1.btn_gir">App Gir ↗</a>
                         <a href="https://auax2h-gabriel-affonso.shinyapps.io/app_girolando/" target="_blank" rel="noopener" class="link-github" data-i18n="p1.btn_giro">App Girolando ↗</a>
                     </div>
@@ -162,7 +173,7 @@
 
             <div class="duo-grid">
                 <article class="ed-card">
-                    <a class="ed-stage" href="projetos/multivariada/projeto_wine/case_wine.html?v=6">
+                    <a class="ed-stage" href="projetos/multivariada/projeto_wine/case_wine.html?v=7">
                         <div class="win-frame">
                             <div class="win-bar">
                                 <div class="wdots"><span></span><span></span><span></span></div>
@@ -174,7 +185,7 @@
                     <div class="ed-body">
                         <div>
                             <span class="org-pill" data-i18n="p2.kicker">02 / Estudo Aplicado · UFJF</span>
-                            <h3 data-i18n="p2.title">Auditoria Química de Vinhos (Wine UCI)</h3>
+                            <h3 data-i18n="p2.title">Classificação de Vinhos (Wine UCI)</h3>
                             <p data-i18n="p2.desc">
                                 Implementação algébrica manual da PCA via decomposição espectral, escolha de fatores por razão de verossimilhança e adoção da LDA frente à QDA por parcimônia paramétrica em 178 amostras.
                             </p>
@@ -186,7 +197,7 @@
                             </div>
                         </div>
                         <div class="btns">
-                            <a href="projetos/multivariada/projeto_wine/case_wine.html?v=6" class="btn-projeto" data-i18n="common.view_case">Ver Case</a>
+                            <a href="projetos/multivariada/projeto_wine/case_wine.html?v=7" class="btn-projeto" data-i18n="common.view_case">Ver Case</a>
                             <a href="projetos/multivariada/projeto_wine/wine.html" class="link-github" data-i18n="p2.btn_report">Relatório Interativo ↗</a>
                             <a href="https://github.com/GabrielMazzetti/portfolio-estatistica/tree/main/projetos/multivariada/projeto_wine" target="_blank" rel="noopener" class="link-github">GitHub ↗</a>
                         </div>
@@ -194,7 +205,7 @@
                 </article>
 
                 <article class="ed-card">
-                    <a class="ed-stage" href="projetos/computacional/livro_python.html?v=6">
+                    <a class="ed-stage" href="projetos/computacional/livro_python.html?v=7">
                         <div class="win-frame">
                             <div class="win-bar">
                                 <div class="wdots"><span></span><span></span><span></span></div>
@@ -219,7 +230,7 @@
                             </div>
                         </div>
                         <div class="btns">
-                            <a href="projetos/computacional/livro_python.html?v=6" class="btn-projeto" data-i18n="common.view_case">Ver Case</a>
+                            <a href="projetos/computacional/livro_python.html?v=7" class="btn-projeto" data-i18n="common.view_case">Ver Case</a>
                             <a href="https://gabrielmazzetti.github.io/python_book/" target="_blank" rel="noopener" class="link-github" data-i18n="p3.btn_book">Ler Livro Digital ↗</a>
                             <a href="https://github.com/GabrielMazzetti/python_book" target="_blank" rel="noopener" class="link-github">GitHub ↗</a>
                         </div>
@@ -336,7 +347,7 @@
     <span data-i18n="footer.right">Estatística · UFJF</span>
 </footer>
 
-<script src="i18n.js?v=6"></script>
-<script src="script.js?v=6"></script>
+<script src="i18n.js?v=7"></script>
+<script src="script.js?v=7"></script>
 </body>
 </html>

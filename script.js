@@ -11,3 +11,24 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
     });
 });
+
+// Alternador de telas reais no card principal da Embrapa
+const stageTabs = document.querySelectorAll(".stage-tab");
+const flagImg = document.getElementById("flag-img");
+const flagWurl = document.getElementById("flag-wurl");
+
+if (stageTabs.length && flagImg && flagWurl) {
+    stageTabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+            stageTabs.forEach(t => {
+                t.classList.remove("ativo");
+                t.setAttribute("aria-selected", "false");
+            });
+            tab.classList.add("ativo");
+            tab.setAttribute("aria-selected", "true");
+            flagImg.src = tab.getAttribute("data-src");
+            flagImg.alt = tab.getAttribute("data-alt") || "";
+            flagWurl.textContent = tab.getAttribute("data-url") || "";
+        });
+    });
+}
