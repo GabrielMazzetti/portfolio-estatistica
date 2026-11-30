@@ -32,3 +32,20 @@ if (stageTabs.length && flagImg && flagWurl) {
         });
     });
 }
+
+// Cópia rápida do endereço de e-mail ao clicar
+const copyEmailBtn = document.getElementById("copy-email");
+if (copyEmailBtn && navigator.clipboard) {
+    copyEmailBtn.addEventListener("click", () => {
+        const email = copyEmailBtn.getAttribute("data-email");
+        const label = copyEmailBtn.querySelector("span");
+        if (!email || !label) return;
+        navigator.clipboard.writeText(email).then(() => {
+            const original = label.textContent;
+            label.textContent = email + " ✓";
+            setTimeout(() => {
+                label.textContent = original;
+            }, 2000);
+        });
+    });
+}

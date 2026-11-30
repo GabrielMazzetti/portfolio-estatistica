@@ -21,4 +21,4 @@ Suporta alternância nativa de idiomas (**Português, Inglês, Espanhol, Francê
 
 - [GitHub](https://github.com/GabrielMazzetti)
 - [LinkedIn](https://linkedin.com/in/gabriel-mazzetti-066a4125b)
-- gabrielmazzetti84@gmail.com
+- gabrielaffonso84@gmail.com
