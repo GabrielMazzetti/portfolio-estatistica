@@ -3,265 +3,340 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gabriel Mazzetti — Portfólio de Estatística</title>
-    <meta name="description" content="Portfólio de Gabriel Mazzetti, graduando em Estatística na UFJF: projetos em inferência, modelagem, análise multivariada, aplicações Shiny e materiais técnicos em R e Python." />
+    <title>Gabriel Mazzetti — Estatística Aplicada e Computação</title>
+    <meta name="description" content="Portfólio de Gabriel Mazzetti, graduando em Estatística na UFJF: aplicações interativas em R Shiny, modelagem estatística, análise multivariada e desenvolvimento computacional em R e Python." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Gabriel Mazzetti — Portfólio de Estatística" />
-    <meta property="og:description" content="Graduando em Estatística (UFJF). Projetos em métodos estatísticos, programação e análise de dados em R e Python." />
+    <meta property="og:title" content="Gabriel Mazzetti — Estatística Aplicada e Computação" />
+    <meta property="og:description" content="Graduando em Estatística (UFJF). Aplicações interativas, modelagem e desenvolvimento computacional em R e Python." />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="stylesheet" href="style.css?v=5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=IBM+Plex+Mono:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=6" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 
 <body>
 
-<nav aria-label="Navegação principal">
-    <ul>
-        <li><a href="index.html?v=5" class="ativo">Início</a></li>
-        <li><a href="projetos.html?v=5">Projetos</a></li>
-        <li><a href="projetos-pessoais.html?v=5">Projetos pessoais</a></li>
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#contato">Contato</a></li>
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="index.html?v=6" class="brand">Gabriel Mazzetti</a>
 
-        <li class="divisor" aria-hidden="true">|</li>
+        <div class="nav-right">
+            <nav aria-label="Navegação principal">
+                <ul class="nav-links">
+                    <li><a href="#trabalhos" data-i18n="nav.work">Trabalhos</a></li>
+                    <li><a href="#sobre" data-i18n="nav.about">Sobre &amp; Formação</a></li>
+                    <li><a href="https://github.com/GabrielMazzetti" target="_blank" rel="noopener">GitHub ↗</a></li>
+                    <li><a href="https://linkedin.com/in/gabriel-mazzetti-066a4125b" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+                </ul>
+            </nav>
 
-        <li>
-            <a href="https://github.com/GabrielMazzetti" target="_blank" rel="noopener">
-                <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
-            </a>
-        </li>
-        <li>
-            <a href="https://linkedin.com/in/gabriel-mazzetti-066a4125b" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
-                <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
-            </a>
-        </li>
-        <li>
-            <a href="mailto:gabrielmazzetti84@gmail.com?subject=Contato%20via%20Portf%C3%B3lio" aria-label="Enviar e-mail" title="Enviar e-mail">
-                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-            </a>
-        </li>
-    </ul>
-</nav>
+            <div class="nav-actions">
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Selecionar idioma">
+                        <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                        <span id="lang-current">PT</span>
+                        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <ul class="lang-menu" id="lang-menu" role="listbox" hidden>
+                        <li class="lang-menu-header" data-i18n="nav.lang_header">Idioma / Language</li>
+                        <li><button type="button" class="lang-option" role="option" data-lang="pt" aria-selected="true"><span>Português</span><span class="lang-code">PT</span></button></li>
+                        <li><button type="button" class="lang-option" role="option" data-lang="en" aria-selected="false"><span>English</span><span class="lang-code">EN</span></button></li>
+                        <li><button type="button" class="lang-option" role="option" data-lang="es" aria-selected="false"><span>Español</span><span class="lang-code">ES</span></button></li>
+                        <li><button type="button" class="lang-option" role="option" data-lang="fr" aria-selected="false"><span>Français</span><span class="lang-code">FR</span></button></li>
+                        <li><button type="button" class="lang-option" role="option" data-lang="de" aria-selected="false"><span>Deutsch</span><span class="lang-code">DE</span></button></li>
+                        <li><button type="button" class="lang-option" role="option" data-lang="zh" aria-selected="false"><span>中文 (简体)</span><span class="lang-code">ZH</span></button></li>
+                        <li><button type="button" class="lang-option" role="option" data-lang="ar" aria-selected="false"><span>العربية</span><span class="lang-code">AR</span></button></li>
+                        <li><button type="button" class="lang-option" role="option" data-lang="ru" aria-selected="false"><span>Русский</span><span class="lang-code">RU</span></button></li>
+                        <li><button type="button" class="lang-option" role="option" data-lang="hi" aria-selected="false"><span>हिन्दी</span><span class="lang-code">HI</span></button></li>
+                    </ul>
+                </div>
 
-<main class="page">
-
-    <header class="hero">
-        <img src="assets/foto.jpg" alt="Foto de Gabriel Mazzetti" class="profile-img" width="168" height="168" />
-        <div class="hero-content">
-            <p class="eyebrow">Portfólio</p>
-            <h1>Gabriel Mazzetti</h1>
-            <p class="hero-id">Graduando em Estatística na Universidade Federal de Juiz de Fora (UFJF).</p>
-            <p class="lead">
-                Desenvolvo projetos que conectam métodos estatísticos, programação e análise de dados. Tenho experiência em pesquisa, desenvolvimento de aplicações interativas e produção de materiais técnicos, utilizando principalmente R e Python.
-            </p>
-            <div class="hero-interests" aria-label="Áreas de interesse">
-                <span>Inferência estatística</span>
-                <span>Modelagem estatística</span>
-                <span>Computação estatística</span>
-            </div>
-            <div class="hero-actions">
-                <a href="#projetos-destaque" class="btn-claro">Explorar projetos</a>
-                <a href="#contato" class="btn-contorno">Entrar em contato</a>
+                <a href="#contato" class="nav-cta" data-i18n="nav.contact">Entrar em contato</a>
             </div>
         </div>
-    </header>
+    </div>
+</header>
 
-    <section id="projetos-destaque" class="featured-section" aria-labelledby="titulo-destaque">
-        <div class="featured-header">
-            <p class="section-label">01 / Projetos em destaque</p>
-            <div class="section-head">
-                <h2 id="titulo-destaque" class="titulo">Trabalhos selecionados</h2>
-                <a href="projetos.html?v=5" class="link-github">Ver todos os projetos &rarr;</a>
+<main>
+
+    <section class="hero-band" aria-labelledby="hero-title">
+        <svg class="hero-svg" viewBox="0 0 1440 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M-100 460 C 260 450, 420 90, 690 90 C 960 90, 1100 450, 1540 460" stroke="#f0eee4" stroke-width="1.5"/>
+            <path d="M-100 475 C 300 465, 470 165, 690 165 C 910 165, 1060 465, 1540 475" stroke="#f0eee4" stroke-width="1" stroke-dasharray="5 5"/>
+            <path d="M-100 490 C 340 480, 520 245, 690 245 C 860 245, 1020 480, 1540 490" stroke="#f0eee4" stroke-width="0.8"/>
+            <line x1="690" y1="40" x2="690" y2="500" stroke="#f0eee4" stroke-width="0.8" stroke-dasharray="3 6"/>
+            <circle cx="690" cy="90" r="4" fill="#f0eee4"/>
+        </svg>
+
+        <div class="shell hero-grid">
+            <div>
+                <p class="eyebrow" data-i18n="hero.eyebrow">Estatística · UFJF · Juiz de Fora, MG</p>
+                <h1 id="hero-title" data-i18n-html="hero.title">Estatística aplicada<br>e Computação</h1>
+                <p class="hero-lead" data-i18n="hero.lead">
+                    Desenvolvo aplicações interativas, análises reprodutíveis e materiais técnicos em R e Python para apoiar decisões a partir de dados.
+                </p>
+                <div class="btns">
+                    <a href="#trabalhos" class="btn-claro" data-i18n="hero.cta_work">Conhecer trabalhos ↓</a>
+                    <a href="#contato" class="btn-contorno" data-i18n="hero.cta_contact">Entrar em contato</a>
+                </div>
+            </div>
+
+            <div class="portrait-stage">
+                <div class="portrait-card">
+                    <img src="assets/foto_semic.jpg" alt="Gabriel Mazzetti apresentando pôster de pesquisa no SEMIC da UFJF" width="768" height="1024" />
+                </div>
+                <div class="floating-focus">
+                    <small data-i18n="hero.focus_label">Foco de Atuação</small>
+                    <p data-i18n="hero.focus_text">Estatística aplicada, modelagem e desenvolvimento computacional.</p>
+                </div>
             </div>
         </div>
+    </section>
 
-        <div class="featured-grid">
+    <section id="trabalhos" class="projects-sec" aria-labelledby="projects-title">
+        <div class="shell">
+            <div class="sec-head">
+                <h2 id="projects-title" data-i18n="work.title">Trabalhos &amp; Decisões</h2>
+                <span class="sec-sub" data-i18n="work.subtitle">Aplicações publicadas, pesquisa e projetos autorais.</span>
+            </div>
 
-            <article class="featured-card destaque-principal">
-                <a class="card-media" href="projetos/computacional/sumarios_embrapa.html?v=5">
-                    <img src="assets/projetos/embrapa_gir_ranking.png" alt="Captura de tela do aplicativo interativo Right Sire Gir da Embrapa exibindo filtros de selo MAPA e caseínas, ranking dinâmico de touros por PTA Produção de Leite e seleção para o carrinho" width="1400" height="755" />
-                </a>
-                <div class="card-body">
-                    <span class="card-kicker">Destaque principal · Iniciação científica Embrapa</span>
-                    <h3>Aplicações interativas para os Sumários de Touros da Embrapa</h3>
-                    <p>
-                        Desenvolvimento de aplicações interativas para exploração dos dados dos Sumários de Touros 2026 do Gir Leiteiro e do Girolando, no contexto de iniciação científica na Embrapa. Os aplicativos permitem explorar avaliações genéticas, aplicar filtros, construir rankings e comparar características dos reprodutores.
-                    </p>
-                    <div class="projeto-tags">
-                        <span>R</span>
-                        <span>Shiny</span>
-                        <span>bslib</span>
-                        <span>Bootstrap 5</span>
-                        <span>Plotly</span>
+            <article class="flagship">
+                <a class="flag-stage" href="projetos/computacional/sumarios_embrapa.html?v=6" aria-label="Abrir estudo de caso das aplicações da Embrapa">
+                    <div class="win-frame flag-win-front">
+                        <div class="win-bar">
+                            <div class="wdots"><span></span><span></span><span></span></div>
+                            <span class="wurl">shinyapps.io / right-sire-gir-2026</span>
+                        </div>
+                        <img src="assets/projetos/embrapa_gir_ranking.png" alt="Interface do aplicativo Right Sire Gir Leiteiro exibindo filtros genéticos, ranking dinâmico e carrinho de seleção" width="1400" height="755" />
                     </div>
-                    <div class="botoes">
-                        <a href="projetos/computacional/sumarios_embrapa.html?v=5" class="btn-projeto">Conhecer projeto</a>
+                    <div class="win-frame flag-win-back">
+                        <div class="win-bar">
+                            <div class="wdots"><span></span><span></span><span></span></div>
+                            <span class="wurl">right-sire-girolando · IETG</span>
+                        </div>
+                        <img src="assets/projetos/embrapa_girolando_adaptacao.png" alt="Matriz de Adaptação Tropical do aplicativo Right Sire Girolando cruzando PTA Leite e índice IETG" width="1400" height="755" loading="lazy" />
+                    </div>
+                </a>
+
+                <div class="flag-info">
+                    <div>
+                        <span class="org-pill" data-i18n="p1.kicker">01 / Iniciação Científica · Embrapa · 2026</span>
+                        <h3 data-i18n="p1.title">Exploração Interativa dos Sumários de Touros</h3>
+                        <p data-i18n="p1.desc">
+                            Programação integral dos aplicativos Right Sire (Gir Leiteiro e Girolando), convertendo sumários extensos em PDF em filtros genéticos multivariados, índices customizados, radar multi-touro e matrizes de consanguinidade e adaptação tropical.
+                        </p>
+                        <div class="kpi-row">
+                            <div>
+                                <strong>679</strong>
+                                <span data-i18n="p1.kpi1">touros Gir (PNMGL)</span>
+                            </div>
+                            <div>
+                                <strong>527</strong>
+                                <span data-i18n="p1.kpi2">touros Girolando (PMGG)</span>
+                            </div>
+                            <div>
+                                <strong data-i18n="p1.kpi3_val">2 apps</strong>
+                                <span data-i18n="p1.kpi3">em produção na nuvem</span>
+                            </div>
+                        </div>
+                        <div class="decisao" data-i18n-html="p1.decision">
+                            <strong>Decisão técnica:</strong> descarte de módulo cujos intervalos de confiança excessivamente amplos geravam baixa utilidade prática ao criador.
+                        </div>
+                        <div class="tech-row">
+                            <span>R</span>
+                            <span>Shiny</span>
+                            <span>bslib</span>
+                            <span>Bootstrap 5</span>
+                            <span>Plotly</span>
+                        </div>
+                    </div>
+                    <div class="btns">
+                        <a href="projetos/computacional/sumarios_embrapa.html?v=6" class="btn-projeto" data-i18n="p1.btn_case">Ler Estudo de Caso</a>
+                        <a href="https://auax2h-gabriel-affonso.shinyapps.io/app_rigth_sire_b5/" target="_blank" rel="noopener" class="link-github" data-i18n="p1.btn_gir">App Gir ↗</a>
+                        <a href="https://auax2h-gabriel-affonso.shinyapps.io/app_girolando/" target="_blank" rel="noopener" class="link-github" data-i18n="p1.btn_giro">App Girolando ↗</a>
                     </div>
                 </div>
             </article>
 
-            <article class="featured-card">
-                <a class="card-media" href="projetos/multivariada/projeto_wine/case_wine.html?v=5">
-                    <img src="assets/projetos/wine_lda.png" alt="Projeção das 178 amostras de vinhos no espaço discriminante linear (LD1 e LD2), separando nitidamente as três cultivares analisadas" width="1344" height="960" loading="lazy" />
-                </a>
-                <div class="card-body">
-                    <span class="card-kicker">Estudo aplicado · UFJF</span>
-                    <h3>Análise multivariada: classificação de vinhos</h3>
-                    <p>
-                        Estudo aplicado de análise multivariada utilizando características físico-químicas de vinhos para investigar padrões e avaliar a classificação de amostras segundo sua procedência. O projeto envolve Análise de Componentes Principais (PCA), Análise Fatorial, Análise Discriminante Linear (LDA) e Quadrática (QDA).
-                    </p>
-                    <div class="projeto-tags">
-                        <span>R</span>
-                        <span>Análise multivariada</span>
-                        <span>PCA</span>
-                        <span>Análise Fatorial</span>
-                        <span>LDA e QDA</span>
+            <div class="duo-grid">
+                <article class="ed-card">
+                    <a class="ed-stage" href="projetos/multivariada/projeto_wine/case_wine.html?v=6">
+                        <div class="win-frame">
+                            <div class="win-bar">
+                                <div class="wdots"><span></span><span></span><span></span></div>
+                                <span class="wurl" data-i18n="p2.wurl">98,88% acurácia LOOCV · Wine UCI</span>
+                            </div>
+                            <img src="assets/projetos/wine_lda.png" alt="Projeção das 178 amostras de vinhos no espaço discriminante linear (LD1 e LD2)" width="1344" height="960" loading="lazy" />
+                        </div>
+                    </a>
+                    <div class="ed-body">
+                        <div>
+                            <span class="org-pill" data-i18n="p2.kicker">02 / Estudo Aplicado · UFJF</span>
+                            <h3 data-i18n="p2.title">Auditoria Química de Vinhos (Wine UCI)</h3>
+                            <p data-i18n="p2.desc">
+                                Implementação algébrica manual da PCA via decomposição espectral, escolha de fatores por razão de verossimilhança e adoção da LDA frente à QDA por parcimônia paramétrica em 178 amostras.
+                            </p>
+                            <div class="tech-row">
+                                <span>R</span>
+                                <span data-i18n="p2.tag_pca">PCA Espectral</span>
+                                <span data-i18n="p2.tag_fa">Análise Fatorial</span>
+                                <span>LDA / QDA</span>
+                            </div>
+                        </div>
+                        <div class="btns">
+                            <a href="projetos/multivariada/projeto_wine/case_wine.html?v=6" class="btn-projeto" data-i18n="common.view_case">Ver Case</a>
+                            <a href="projetos/multivariada/projeto_wine/wine.html" class="link-github" data-i18n="p2.btn_report">Relatório Interativo ↗</a>
+                            <a href="https://github.com/GabrielMazzetti/portfolio-estatistica/tree/main/projetos/multivariada/projeto_wine" target="_blank" rel="noopener" class="link-github">GitHub ↗</a>
+                        </div>
                     </div>
-                    <div class="botoes">
-                        <a href="projetos/multivariada/projeto_wine/case_wine.html?v=5" class="btn-projeto">Conhecer projeto</a>
+                </article>
+
+                <article class="ed-card">
+                    <a class="ed-stage" href="projetos/computacional/livro_python.html?v=6">
+                        <div class="win-frame">
+                            <div class="win-bar">
+                                <div class="wdots"><span></span><span></span><span></span></div>
+                                <span class="wurl" data-i18n="p3.wurl">7 capítulos abertos · GitHub Pages</span>
+                            </div>
+                            <img src="assets/projetos/python_book_codigo.png" alt="Capítulo do livro digital Python para Estatísticos em Quarto com simulação do Teorema Central do Limite" width="1400" height="755" loading="lazy" />
+                        </div>
+                    </a>
+                    <div class="ed-body">
+                        <div>
+                            <span class="org-pill" data-i18n="p3.kicker">03 / Iniciação Científica · UFJF · Set 2026</span>
+                            <h3 data-i18n="p3.title">Python para Estatísticos: Livro Digital</h3>
+                            <p data-i18n="p3.desc">
+                                Autoria de livro didático executável estruturado em Quarto, guiando estudantes de Estatística por manipulação tabular, simulações de Monte Carlo do TCL e coleta via web scraping.
+                            </p>
+                            <div class="tech-row">
+                                <span>Python</span>
+                                <span>pandas</span>
+                                <span>NumPy</span>
+                                <span>Web Scraping</span>
+                                <span>Quarto</span>
+                            </div>
+                        </div>
+                        <div class="btns">
+                            <a href="projetos/computacional/livro_python.html?v=6" class="btn-projeto" data-i18n="common.view_case">Ver Case</a>
+                            <a href="https://gabrielmazzetti.github.io/python_book/" target="_blank" rel="noopener" class="link-github" data-i18n="p3.btn_book">Ler Livro Digital ↗</a>
+                            <a href="https://github.com/GabrielMazzetti/python_book" target="_blank" rel="noopener" class="link-github">GitHub ↗</a>
+                        </div>
                     </div>
-                </div>
-            </article>
-
-            <article class="featured-card">
-                <a class="card-media" href="projetos/computacional/livro_python.html?v=5">
-                    <img src="assets/projetos/python_book_codigo.png" alt="Capítulo de computação numérica do livro digital Python para estatísticos em Quarto, mostrando o sumário lateral, código em Python e simulação do Teorema Central do Limite" width="1400" height="755" loading="lazy" />
-                </a>
-                <div class="card-body">
-                    <span class="card-kicker">Iniciação científica · UFJF</span>
-                    <h3>Python para estatísticos: livro digital</h3>
-                    <p>
-                        Produção de material técnico e didático voltado ao aprendizado de Python aplicado à Estatística, desenvolvido no contexto de iniciação científica na UFJF. O material apresenta conceitos e ferramentas computacionais por meio de exemplos práticos, abordando manipulação de dados, computação numérica, web scraping e outras aplicações.
-                    </p>
-                    <div class="projeto-tags">
-                        <span>Python</span>
-                        <span>pandas</span>
-                        <span>NumPy</span>
-                        <span>Quarto</span>
-                    </div>
-                    <div class="botoes">
-                        <a href="projetos/computacional/livro_python.html?v=5" class="btn-projeto">Conhecer projeto</a>
-                    </div>
-                </div>
-            </article>
-
-        </div>
-    </section>
-
-    <section id="sobre" class="panel paper" aria-labelledby="titulo-sobre">
-        <p class="section-label">02 / Sobre mim</p>
-        <h2 id="titulo-sobre" class="titulo">Trajetória e interesses</h2>
-        <p>
-            Sou graduando em Estatística pela Universidade Federal de Juiz de Fora (UFJF), com interesse em inferência, modelagem estatística e computação aplicada.
-        </p>
-        <p>
-            Ao longo da graduação, tenho desenvolvido projetos que envolvem análise de dados, implementação de métodos estatísticos e construção de ferramentas computacionais. Minhas experiências em iniciação científica incluem o desenvolvimento de aplicações interativas na Embrapa e a produção de materiais técnicos voltados ao aprendizado de Python para estatísticos.
-        </p>
-    </section>
-
-    <section id="trajetoria" class="panel paper" aria-labelledby="titulo-trajetoria">
-        <p class="section-label">03 / Formação e experiência</p>
-        <h2 id="titulo-trajetoria" class="titulo">Formação e experiência</h2>
-        <ul class="timeline">
-            <li>
-                <strong>Graduação em Estatística — UFJF</strong>
-                <span class="tl-meta">Universidade Federal de Juiz de Fora · Em andamento</span>
-                <span class="tl-desc">Formação acadêmica voltada a probabilidade, inferência estatística, modelagem, análise multivariada e computação estatística aplicada em R e Python.</span>
-            </li>
-            <li>
-                <strong>Iniciação científica — UFJF</strong>
-                <span class="tl-meta">Aprendizado Estatístico e Indústria 4.0 · Publicação em setembro de 2026</span>
-                <span class="tl-desc">Produção de material técnico e didático sobre Python aplicado à Estatística, com publicação em formato de livro digital utilizando Quarto. O trabalho foi desenvolvido no âmbito do projeto de pesquisa orientado na universidade, abordando manipulação de dados com pandas, computação numérica e simulação com NumPy, coleta de dados via web scraping e relatórios reprodutíveis.</span>
-                <div class="tl-links">
-                    <a href="projetos/computacional/livro_python.html?v=5">Conhecer projeto</a>
-                    <a href="https://gabrielmazzetti.github.io/python_book/" target="_blank" rel="noopener">Ler livro digital ↗</a>
-                    <a href="https://github.com/GabrielMazzetti/python_book" target="_blank" rel="noopener">Repositório ↗</a>
-                </div>
-            </li>
-            <li>
-                <strong>Iniciação científica — Embrapa</strong>
-                <span class="tl-meta">Melhoramento genético de bovinos leiteiros · 2026</span>
-                <span class="tl-desc">Participação em projeto de iniciação científica relacionado ao melhoramento genético de bovinos leiteiros, concebido e orientado pelo pesquisador responsável na Embrapa. Fiquei encarregado do desenvolvimento integral da programação de duas aplicações interativas em R Shiny para exploração dos dados dos Sumários de Touros 2026 do Gir Leiteiro e do Girolando.</span>
-                <div class="tl-links">
-                    <a href="projetos/computacional/sumarios_embrapa.html?v=5">Ver case completo</a>
-                    <a href="https://auax2h-gabriel-affonso.shinyapps.io/app_rigth_sire_b5/" target="_blank" rel="noopener">App Gir Leiteiro ↗</a>
-                    <a href="https://auax2h-gabriel-affonso.shinyapps.io/app_girolando/" target="_blank" rel="noopener">App Girolando ↗</a>
-                </div>
-            </li>
-        </ul>
-    </section>
-
-    <section id="competencias" class="panel paper" aria-labelledby="titulo-competencias">
-        <p class="section-label">04 / Competências</p>
-        <h2 id="titulo-competencias" class="titulo">Métodos e tecnologias</h2>
-        <div class="skills">
-            <div class="skill-group">
-                <h3>Métodos estatísticos</h3>
-                <div class="tags">
-                    <span>Inferência estatística</span>
-                    <span>Análise multivariada</span>
-                    <span>Classificação</span>
-                    <span>Simulação</span>
-                    <span>Estatística descritiva</span>
-                </div>
+                </article>
             </div>
-            <div class="skill-group">
-                <h3>Linguagens</h3>
-                <div class="tags">
-                    <span>R</span>
-                    <span>Python</span>
-                    <span>SQL</span>
-                </div>
-            </div>
-            <div class="skill-group">
-                <h3>Computação científica</h3>
-                <div class="tags">
-                    <span>pandas</span>
-                    <span>NumPy</span>
-                    <span>Programação em R</span>
-                    <span>Web scraping</span>
-                </div>
-            </div>
-            <div class="skill-group">
-                <h3>Desenvolvimento</h3>
-                <div class="tags">
-                    <span>Shiny</span>
-                    <span>Quarto</span>
-                    <span>Plotly</span>
-                    <span>Git</span>
-                    <span>GitHub</span>
-                </div>
+
+            <div class="lab-strip">
+                <article class="lab-card">
+                    <a class="lab-thumb" href="https://kinomap.onrender.com" target="_blank" rel="noopener">
+                        <img src="assets/projetos/kinomap_home.jpg" alt="Tela inicial da aplicação web KinoMap" width="1400" height="736" loading="lazy" />
+                    </a>
+                    <div>
+                        <span class="org-pill" data-i18n="p4.kicker">04 / Projeto Pessoal Independente</span>
+                        <h3 data-i18n="p4.title">KinoMap — Mapa do Cinema Mundial</h3>
+                        <p data-i18n="p4.desc">
+                            Aplicação web autoral para descobrir obras fora do circuito comercial por país a partir dos datasets oficiais do IMDb. (Hospedado em camada gratuita no Render; o 1º acesso pode levar ~30s).
+                        </p>
+                        <div class="btns">
+                            <span class="mono" style="font-size:.66rem;color:var(--muted)">JS · IMDb · Groq</span>
+                            <a href="https://kinomap.onrender.com" target="_blank" rel="noopener" class="link-github" data-i18n="p4.btn_open">Abrir Site ↗</a>
+                            <a href="https://github.com/GabrielMazzetti/movies_sorting" target="_blank" rel="noopener" class="link-github">GitHub ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="lab-card single">
+                    <div>
+                        <div class="lab-meta-top">
+                            <span class="org-pill" data-i18n="p5.kicker">05 / Diagnóstico Exploratório</span>
+                            <span class="kpi-chip" data-i18n="p5.chip">16,12% rotatividade · n=1.470</span>
+                        </div>
+                        <h3 data-i18n="p5.title">Employee Attrition (IBM HR)</h3>
+                        <p data-i18n="p5.desc">
+                            Investigação descritiva em R e Quarto sobre padrões demográficos, salariais e de carreira associados ao desligamento voluntário e aos custos contratuais.
+                        </p>
+                        <div class="btns">
+                            <a href="projetos/estatistica-descritiva/projeto_employee_attrition/employee_attrition_code.html" class="link-github" data-i18n="p5.btn_report">Abrir Relatório ↗</a>
+                            <a href="https://github.com/GabrielMazzetti/portfolio-estatistica/tree/main/projetos/estatistica-descritiva/projeto_employee_attrition" target="_blank" rel="noopener" class="link-github">GitHub ↗</a>
+                        </div>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
 
-    <section id="contato" class="panel blue" aria-labelledby="titulo-contato">
-        <p class="section-label">05 / Contato</p>
-        <h2 id="titulo-contato" class="titulo">Vamos conversar sobre Estatística, pesquisa ou projetos?</h2>
-        <p class="contato-lead">
-            Estou disponível para conversas sobre iniciação científica, projetos aplicados, colaborações acadêmicas e oportunidades na área de Estatística e análise de dados.
-        </p>
-        <div class="botoes">
-            <a href="mailto:gabrielaffonso84@gmail.com?subject=Contato%20via%20Portf%C3%B3lio" class="btn-claro">
-                Enviar e-mail
-            </a>
-            <a href="https://github.com/GabrielMazzetti" target="_blank" rel="noopener" class="btn-contorno">
-                GitHub ↗
-            </a>
-            <a href="https://linkedin.com/in/gabriel-mazzetti-066a4125b" target="_blank" rel="noopener" class="btn-contorno">
-                LinkedIn ↗
-            </a>
+    <section id="sobre" class="about-band" aria-labelledby="about-title">
+        <div class="shell about-grid">
+            <div>
+                <p class="eyebrow" data-i18n="about.eyebrow">Por trás do código</p>
+                <h2 id="about-title" data-i18n="about.title">Rigor analítico antes da caixa-preta</h2>
+                <p data-i18n="about.p1">
+                    Graduando em Estatística pela UFJF, busco estruturar minha formação unindo fundamentação metodológica e desenvolvimento computacional: compreender o comportamento matemático dos métodos — implementando procedimentos passo a passo quando necessário — e entregar ferramentas funcionais e reprodutíveis para quem precisa analisar dados.
+                </p>
+                <p data-i18n="about.p2">
+                    Tenho interesse em oportunidades de pesquisa aplicada, estágio e projetos que envolvam modelagem estatística, análise de dados e construção de aplicações analíticas.
+                </p>
+            </div>
+
+            <div>
+                <p class="eyebrow" data-i18n="about.ms_eyebrow">Vínculos institucionais &amp; Base complementar</p>
+                <div class="milestones">
+                    <div class="ms-row">
+                        <span class="yr" data-i18n="about.ms1_yr">Em andamento</span>
+                        <div>
+                            <strong data-i18n="about.ms1_title">Bacharelado em Estatística — UFJF</strong>
+                            <span data-i18n="about.ms1_sub">Instituto de Ciências Exatas · Juiz de Fora, MG.</span>
+                        </div>
+                    </div>
+                    <div class="ms-row">
+                        <span class="yr">2026</span>
+                        <div>
+                            <strong data-i18n="about.ms2_title">Embrapa Gado de Leite</strong>
+                            <span data-i18n="about.ms2_sub">Bolsista de Iniciação Científica (PNMGL &amp; PMGG).</span>
+                        </div>
+                    </div>
+                    <div class="ms-row">
+                        <span class="yr">2026</span>
+                        <div>
+                            <strong data-i18n="about.ms3_title">Departamento de Estatística — UFJF</strong>
+                            <span data-i18n="about.ms3_sub">Iniciação Científica · Linha Indústria 4.0 (Fase 3).</span>
+                        </div>
+                    </div>
+                    <div class="ms-row">
+                        <span class="yr" data-i18n="about.ms4_yr">Complemento</span>
+                        <div>
+                            <strong data-i18n="about.ms4_title">Banco de Dados &amp; Versionamento</strong>
+                            <span data-i18n-html="about.ms4_sub">Consultas relacionais em <b>SQL</b> e controle de versão com <b>Git / GitHub</b>.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <p class="contato-email-texto">E-mail direto: gabrielaffonso84@gmail.com</p>
     </section>
 
 </main>
 
-<footer>
+<section id="contato" class="contact-footer" aria-labelledby="contact-title">
+    <div class="contact-footer-inner">
+        <div>
+            <h2 id="contact-title" data-i18n="contact.title">Vamos conversar sobre pesquisa, estágio ou dados?</h2>
+            <span class="email-line">gabrielmazzetti84@gmail.com</span>
+        </div>
+        <div class="btns">
+            <a href="mailto:gabrielmazzetti84@gmail.com?subject=Contato%20via%20Portf%C3%B3lio" class="btn-projeto" data-i18n="contact.btn_email">Enviar E-mail</a>
+            <a href="https://github.com/GabrielMazzetti" target="_blank" rel="noopener" class="link-github">GitHub ↗</a>
+            <a href="https://linkedin.com/in/gabriel-mazzetti-066a4125b" target="_blank" rel="noopener" class="link-github">LinkedIn ↗</a>
+        </div>
+    </div>
+</section>
+
+<footer class="sub-footer">
     <span>© 2026 — Gabriel Sanábio Mazzetti Affonso</span>
-    <span>Estatística · UFJF</span>
+    <span data-i18n="footer.right">Estatística · UFJF</span>
 </footer>
 
-<script src="script.js?v=5"></script>
+<script src="i18n.js?v=6"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
