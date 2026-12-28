@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Case de portfólio: modelo estatístico que estima a chance de cada time vencer a Stanley Cup, com site atualizado diariamente." />
+    <title>Cup Race: quem vai levantar a Stanley Cup? | Case</title>
+    <link rel="icon" type="image/svg+xml" href="../../../favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=IBM+Plex+Mono:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../style.css?v=7" />
+    <link rel="stylesheet" href="case_cup_race.css?v=1" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="tema-gelo">
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="../../../index.html?v=8" class="brand">Gabriel Mazzetti</a>
+
+        <div class="nav-right">
+            <nav aria-label="Navegação principal">
+                <ul class="nav-links">
+                    <li><a href="../../../index.html?v=8#trabalhos" class="ativo" data-i18n="nav.work">Trabalhos</a></li>
+                    <li><a href="../../../index.html?v=8#sobre" data-i18n="nav.about">Sobre &amp; Formação</a></li>
+                    <li><a href="https://github.com/GabrielMazzetti" target="_blank" rel="noopener">GitHub ↗</a></li>
+                    <li><a href="https://linkedin.com/in/gabriel-mazzetti-066a4125b" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Selecionar idioma">
+                        <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                        <span id="lang-current">PT</span>
+                        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <ul class="lang-menu" id="lang-menu" role="listbox" hidden>
+                        <li class="lang-menu-header" data-i18n="nav.lang_header">Idioma / Language</li>
+                        <li><button type="button" class="lang-option" role="option" data-lang="pt" aria-selected="true"><span>Português</span><span class="lang-code">PT</span></button></li>
+                        <li><button type="button" class="lang-option" role="option" data-lang="en" aria-selected="false"><span>English</span><span class="lang-code">EN</span></button></li>
+                        <li><button type="button" class="lang-option" role="option" data-lang="es" aria-selected="false"><span>Español</span><span class="lang-code">ES</span></button></li>
+                        <li><button type="button" class="lang-option" role="option" data-lang="fr" aria-selected="false"><span>Français</span><span class="lang-code">FR</span></button></li>
+                        <li><button type="button" class="lang-option" role="option" data-lang="de" aria-selected="false"><span>Deutsch</span><span class="lang-code">DE</span></button></li>
+                        <li><button type="button" class="lang-option" role="option" data-lang="zh" aria-selected="false"><span>中文 (简体)</span><span class="lang-code">ZH</span></button></li>
+                        <li><button type="button" class="lang-option" role="option" data-lang="ar" aria-selected="false"><span>العربية</span><span class="lang-code">AR</span></button></li>
+                        <li><button type="button" class="lang-option" role="option" data-lang="ru" aria-selected="false"><span>Русский</span><span class="lang-code">RU</span></button></li>
+                        <li><button type="button" class="lang-option" role="option" data-lang="hi" aria-selected="false"><span>हिन्दी</span><span class="lang-code">HI</span></button></li>
+                    </ul>
+                </div>
+
+                <a href="../../../index.html?v=8#contato" class="nav-cta" data-i18n="nav.contact">Entrar em contato</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="page case-page">
+    <header class="topline">
+        <a href="../../../index.html?v=9#trabalhos" data-i18n="common.back_home">← Voltar ao início</a>
+        <span>Modelagem estatística · NHL · 2026</span>
+    </header>
+
+    <section class="case-hero">
+        <svg class="pista-fundo" viewBox="0 0 1240 520" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" fill="none" stroke-width="4">
+            <path d="M300-40H1060Q1210-40 1210 110V410Q1210 560 1060 560H300" stroke="#fcb514" opacity=".5"/>
+            <path d="M620-40V560" stroke="#6f9fd0" stroke-width="12" opacity=".2"/>
+            <path d="M1120-40V560" stroke="#d8485e" opacity=".5"/>
+            <g stroke="#d8485e" opacity=".42"><circle cx="930" cy="90" r="98"/><circle cx="930" cy="430" r="98"/></g>
+            <g fill="#d8485e" opacity=".6"><circle cx="930" cy="90" r="9"/><circle cx="930" cy="430" r="9"/></g>
+            <path d="M1120 205H1085Q1040 205 1040 260T1085 315H1120Z" fill="#6f9fd0" fill-opacity=".22" stroke="#6f9fd0" stroke-opacity=".6"/>
+        </svg>
+        <p class="eyebrow">Estudo de caso · Probabilidade e esporte</p>
+        <h1>Quem vai levantar a Stanley Cup?</h1>
+        <div class="hero-bottom">
+            <p>Um modelo estatístico que estima a chance de cada um dos 32 times da NHL ser campeão e um site que refaz a conta todos os dias.</p>
+            <div class="hero-side">
+                <span class="hero-index">CUP RACE / 2026</span>
+                <div class="hero-side-buttons">
+                    <a class="btn-claro" href="https://gabrielmazzetti.github.io/cup-race/" target="_blank" rel="noopener">Abrir o site ↗</a>
+                    <a class="btn-contorno" href="https://github.com/GabrielMazzetti/cup-race" target="_blank" rel="noopener">Código no GitHub ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="placar">
+        <div><b>280</b><p>times classificados aos playoffs, de 2008-09 a 2024-25</p></div>
+        <div><b>17</b><p>campeões, o principal limite de qualquer modelo aqui</p></div>
+        <div><b>19</b><p>hipóteses escritas antes de cada teste</p></div>
+        <div><b>3</b><p>variáveis no modelo final</p></div>
+    </section>
+
+    <section class="intro-grid">
+        <article class="panel paper">
+            <p class="section-label">1º período / Contexto</p>
+            <h2>A tabela diz quem jogou melhor, não quem vai ser campeão</h2>
+            <p>A fase regular tem mais de 80 jogos por time, mas a taça é decidida em séries de até sete jogos, entre times parecidos. Em 17 temporadas, o líder da fase regular só foi campeão uma vez.</p>
+            <p>A pergunta do projeto nasceu daí: o que, na fase regular, ajuda a prever o campeão além da própria campanha? A resposta do modelo é direta: ser ou não campeão. Os playoffs da temporada prevista nunca entram nos dados.</p>
+        </article>
+        <article class="panel blue">
+            <p class="section-label">Objetivo</p>
+            <p class="big-statement">Dar a cada time uma probabilidade honesta de título, explicar de onde ela vem e deixar que qualquer pessoa acompanhe a corrida.</p>
+            <div style="margin-top: 24px;">
+                <span class="tag">Python · NumPy</span>
+                <span class="tag">Regressão logística</span>
+                <span class="tag">Simulação de Monte Carlo</span>
+                <span class="tag">GitHub Actions</span>
+            </div>
+        </article>
+    </section>
+
+    <section class="evidence-block" id="ao-vivo" hidden>
+        <p class="section-label">Ao vivo / A corrida agora</p>
+        <h2>Os cinco favoritos de hoje</h2>
+        <p>Estes números vêm direto do site. Quanto mais longe o disco, maior a chance de título.</p>
+        <div class="gelo" id="gelo" dir="ltr"></div>
+        <div class="atualizado" id="atualizado"></div>
+    </section>
+
+    <section class="evidence-block">
+        <p class="section-label">2º período / Hipóteses</p>
+        <div class="evidence-split">
+            <div>
+                <h2>Dezenove chutes, dois gols</h2>
+                <p>Sorte, viagens, descanso, momento, jogo físico, goleiros, jogadores decisivos: cada ideia virou uma variável, com definição e critério de aprovação escritos antes do teste.</p>
+                <p>Com só 17 campeões, algumas ideias pareceriam boas por acaso. Por isso, a exigência estatística aumentava com o número de testes (correção de Holm), e a variável ainda precisava melhorar a previsão de temporadas fora do treino.</p>
+            </div>
+            <div>
+                <div class="discos" role="img" aria-label="Dezenove hipóteses testadas; H11 e H18 tiveram apoio"><span>H1</span><span>H2</span><span>H3</span><span>H4</span><span>H5</span><span>H6</span><span>H7</span><span>H8</span><span>H9</span><span>H10</span><span class="gol">H11</span><span>H12</span><span>H13</span><span>H14</span><span>H15</span><span>H16</span><span>H17</span><span class="gol">H18</span><span>H19</span></div>
+                <p class="nota">Em dourado, as que passaram: H11, sucesso recente nos playoffs, e H18, qualidade duradoura do time. H18 foi corrigida só pelos dois testes da sua rodada; pela conta de todas as hipóteses, não passaria.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-grid">
+        <article class="panel paper">
+            <p class="number">O modelo</p>
+            <h2>Três variáveis e uma regressão logística</h2>
+            <p>Efeito de um desvio-padrão a mais na chance de título, em razão de chances. A linha tracejada marca 1, que é não ter efeito.</p>
+            <div class="graf">
+                <div class="linha "><p>Aproveitamento na temporada</p><div class="eixo" dir="ltr" style="--ref:16.0%;--p:28.5%;--a:5.0%;--b:51.7%"><i></i><b></b></div><div class="num">1,32</div></div>
+                <div class="linha "><p>Rodadas de playoffs vencidas em 3 anos</p><div class="eixo" dir="ltr" style="--ref:16.0%;--p:34.8%;--a:9.8%;--b:59.9%"><i></i><b></b></div><div class="num">1,52</div></div>
+                <div class="linha destaque"><p>Aproveitamento nas 3 fases regulares anteriores</p><div class="eixo" dir="ltr" style="--ref:16.0%;--p:58.7%;--a:21.1%;--b:96.3%"><i></i><b></b></div><div class="num">2,59</div></div>
+                <p class="nota">As barras são intervalos de 95%. Só a qualidade duradoura se distingue do acaso quando as três estão juntas.</p>
+            </div>
+        </article>
+        <article class="panel paper">
+            <p class="number">A validação</p>
+            <h2>Cada temporada prevista pelas outras</h2>
+            <p>A medida é a surpresa com o campeão real (log loss): quanto menor, melhor. A linha tracejada marca dar a mesma chance a todos.</p>
+            <div class="graf">
+                <div class="linha "><p>Chances iguais para todos</p><div class="eixo" dir="ltr" style="--ref:82.7%;--p:82.7%;--a:82.7%;--b:82.7%"><i></i><b></b></div><div class="num">2,80</div></div>
+                <div class="linha "><p>Só a campanha</p><div class="eixo" dir="ltr" style="--ref:82.7%;--p:76.7%;--a:76.7%;--b:82.7%"><i></i><b></b></div><div class="num">2,76</div></div>
+                <div class="linha "><p>Campanha e playoffs recentes</p><div class="eixo" dir="ltr" style="--ref:82.7%;--p:32.7%;--a:32.7%;--b:82.7%"><i></i><b></b></div><div class="num">2,50</div></div>
+                <div class="linha destaque"><p>Modelo final</p><div class="eixo" dir="ltr" style="--ref:82.7%;--p:19.3%;--a:19.3%;--b:82.7%"><i></i><b></b></div><div class="num">2,42</div></div>
+                <p class="nota">Com 17 temporadas, a incerteza é grande: o ganho sobre chances iguais é de 0,38, com erro padrão de 0,22.</p>
+            </div>
+        </article>
+    </section>
+
+    <section class="decision">
+        <div class="decision-mark">
+            <span class="symbol">29 → 3</span>
+            <p>Mais variáveis, previsões piores</p>
+        </div>
+        <article class="panel paper" style="margin: 0;">
+            <p class="section-label">Decisão técnica</p>
+            <h2>Ficar com o modelo simples</h2>
+            <p>As primeiras versões usavam 15 e 29 variáveis com Elastic Net e não superaram as chances iguais. Com tão poucos campeões, o modelo aprendia detalhes que não se repetiam.</p>
+            <p class="pullquote">Três variáveis bem escolhidas previram melhor do que vinte e nove.</p>
+        </article>
+    </section>
+
+    <section class="evidence-block">
+        <p class="section-label">3º período / Do modelo ao site</p>
+        <h2>A temporada simulada 20 mil vezes por atualização</h2>
+        <p>Antes do fim da fase regular, ninguém sabe quem vai se classificar. Então um segundo modelo, de jogo a jogo, simula as partidas que faltam 20 mil vezes. Em cada final possível, o modelo principal calcula as chances, e o site mostra a média.</p>
+        <p>O GitHub busca os resultados, confere com a tabela oficial da NHL e publica sozinho, várias vezes ao dia.</p>
+        <div class="evidence-grid">
+            <figure class="evidence-figure">
+                <img src="../../../assets/projetos/cup_race_visao.png" alt="Visão geral do site Cup Race com a evolução das chances de título e os favoritos sobre uma pista de gelo" width="1440" height="900" loading="lazy" />
+                <figcaption>Visão geral: favorito, evolução das chances e a corrida até o gol (28 de dezembro de 2026).</figcaption>
+            </figure>
+            <figure class="evidence-figure">
+                <img src="../../../assets/projetos/cup_race_times.png" alt="Página de times do Cup Race com a tabela dos 32 times e a explicação da chance do Carolina Hurricanes" width="1440" height="900" loading="lazy" />
+                <figcaption>Times: a chance de cada um e as três variáveis que a explicam, na comparação com os outros 31.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="result-band">
+        <div>
+            <p class="section-label">Prorrogação / Limites</p>
+            <h2>O teste de verdade está em andamento</h2>
+        </div>
+        <div>
+            <p>O modelo foi congelado com dados até 2024-25. A temporada 2026-27 é a primeira que ele prevê sem que o resultado seja conhecido.</p>
+            <p class="caveat">Um favorito com 30% de chance perde em 7 de cada 10 vezes. O modelo não conhece lesões, trocas nem o goleiro da noite, e a evidência a favor da qualidade duradoura é modesta.</p>
+            <div class="botoes" style="margin: 18px 0 0;">
+                <a class="btn-claro" href="https://gabrielmazzetti.github.io/cup-race/" target="_blank" rel="noopener">Acompanhar a corrida ↗</a>
+                <a class="btn-contorno" href="https://github.com/GabrielMazzetti/cup-race" target="_blank" rel="noopener">Código no GitHub ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="closing">
+        <article class="panel paper">
+            <p class="section-label">Quem fez o quê</p>
+            <h2>O modelo é meu, a programação teve o suporte do Claude</h2>
+            <p>Defini a pergunta, as hipóteses e a direção estatística: a resposta do modelo, quais dados podiam entrar e o que testar.</p>
+            <p>A programação das análises, da simulação e do site foi feita com o suporte do Claude, a IA da Anthropic. Sou estatístico em formação, não desenvolvedor de software, e prefiro deixar isso claro.</p>
+        </article>
+        <article class="panel blue">
+            <p class="section-label">Síntese técnica</p>
+            <h2>Competências demonstradas</h2>
+            <ul class="feature-list">
+                <li>Formulação de hipóteses e critérios de decisão antes dos testes.</li>
+                <li>Regressão logística, razão de chances e intervalos de confiança.</li>
+                <li>Controle de testes múltiplos e validação por temporada.</li>
+                <li>Comunicação de probabilidade e incerteza para o público geral.</li>
+            </ul>
+        </article>
+    </section>
+</main>
+
+<footer class="sub-footer">
+    <span>© 2026 — Gabriel Sanábio Mazzetti Affonso</span>
+    <span data-i18n="footer.right">Estatística · UFJF</span>
+</footer>
+
+<script src="textos_en.js?v=1"></script>
+<script src="../../../i18n.js?v=9"></script>
+<script>
+// Dados do dia, publicados pelo próprio site; se não carregarem, a seção continua oculta
+const NOMES={ANA:'Anaheim Ducks',BOS:'Boston Bruins',BUF:'Buffalo Sabres',CAR:'Carolina Hurricanes',CBJ:'Columbus Blue Jackets',CGY:'Calgary Flames',CHI:'Chicago Blackhawks',COL:'Colorado Avalanche',DAL:'Dallas Stars',DET:'Detroit Red Wings',EDM:'Edmonton Oilers',FLA:'Florida Panthers',LAK:'Los Angeles Kings',MIN:'Minnesota Wild',MTL:'Montréal Canadiens',NJD:'New Jersey Devils',NSH:'Nashville Predators',NYI:'New York Islanders',NYR:'New York Rangers',OTT:'Ottawa Senators',PHI:'Philadelphia Flyers',PIT:'Pittsburgh Penguins',SEA:'Seattle Kraken',SJS:'San Jose Sharks',STL:'St. Louis Blues',TBL:'Tampa Bay Lightning',TOR:'Toronto Maple Leafs',UTA:'Utah Mammoth',VAN:'Vancouver Canucks',VGK:'Vegas Golden Knights',WPG:'Winnipeg Jets',WSH:'Washington Capitals'}
+function corrida(){
+  const d=window.DADOS;if(!d||!d.times)return
+  const t=Object.entries(d.times).sort((a,b)=>b[1].titulo-a[1].titulo).slice(0,5),max=t[0][1].titulo,lang=document.documentElement.lang
+  const el=(c,x='')=>{const e=document.createElement('div');e.className=c;e.textContent=x;return e}
+  document.getElementById('gelo').replaceChildren(...t.map(([s,v])=>{
+    const f=el('faixa'),r=el('trilho'),i=document.createElement('i'),b=document.createElement('b'),x=v.titulo/max*100+'%'
+    i.style.width=x;b.style.left=x;b.textContent=s;r.append(i,b)
+    f.append(el('nome',NOMES[s]||s),r,el('valor',v.titulo.toLocaleString(lang,{style:'percent',minimumFractionDigits:1,maximumFractionDigits:1})));return f}))
+  document.getElementById('atualizado').textContent='NHL '+d.temporada+' · '+new Date(d.ultimo_dia+'T12:00').toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric'})
+  document.getElementById('ao-vivo').hidden=false
+}
+new MutationObserver(corrida).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+</script>
+<script src="https://gabrielmazzetti.github.io/cup-race/dados.js" onload="corrida()" async></script>
+</body>
+</html>
